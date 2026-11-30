@@ -1,0 +1,16 @@
+{
+  "displayName": "kimi-work-musumePet",
+  "shortDescription": "A Kimi-musume desktop pet inside Kimi",
+  "longDescription": "A Kimi-musume desktop pet for Windows Kimi Work, with a static idle style. She plays a chime when Work tasks finish, fail, or need approval, and shows subscription and booster quota changes in a dismissible bubble. Draggable, with edge detection, automatic facing, and border snapping.",
+  "developerName": "Local developer",
+  "tryPrompts": [
+    "安装并固定 Kimi 娘桌宠",
+    "调整桌宠的气泡提醒和提示音"
+  ],
+  "skillOverrides": {
+    "kimi-musume-pet": {
+      "displayName": "kimi-work-musumePet",
+      "description": "A Kimi-musume desktop pet inside Kimi"
+    }
+  }
+}

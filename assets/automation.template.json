@@ -1,0 +1,42 @@
+{
+  "title": "Kimi 娘额度同步",
+  "description": "桌宠检测到 Work 任务完成后，复用本机 Kimi 桌面端登录态查询订阅额度和加油包余额；不调用模型，不保存或投递令牌，与上次成功采样比较后向静态桌宠投递结果。",
+  "trigger": { "kind": "manual" },
+  "input": {
+    "kind": "json",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "completedAt": { "type": "string" }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "defaultInput": {}
+  },
+  "execution": {
+    "kind": "code",
+    "runtime": "python",
+    "entryRef": { "kind": "path", "path": "quota_sync.py", "base": "automation" },
+    "timeoutMs": 60000
+  },
+  "result": {
+    "kind": "artifact",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "usedRatioPct": { "type": "number" },
+        "deltaRatioPct": { "type": "number" },
+        "boosterLeftYuan": { "type": "number" },
+        "deltaBoosterYuan": { "type": "number" },
+        "syncedAt": { "type": "string" },
+        "hasBaseline": { "type": "boolean" }
+      },
+      "required": ["usedRatioPct", "deltaRatioPct", "boosterLeftYuan", "deltaBoosterYuan", "syncedAt", "hasBaseline"],
+      "additionalProperties": false
+    }
+  },
+  "delivery": []
+}

@@ -16,7 +16,7 @@
 
 | 空闲（静态） | 工作 | 拖动 |
 | --- | --- | --- |
-| ![Kimi 娘空闲静态状态](./docs/previews/01-idle-static.png) | ![Kimi 娘工作状态动画](./docs/previews/02-working.gif) | ![Kimi 娘拖动状态动画](./docs/previews/03-dragging.gif) |
+| ![Kimi 娘空闲静态状态](01-idle-static.png) | ![Kimi 娘工作状态动画](02-working.gif) | ![Kimi 娘拖动状态动画](03-dragging.gif) |
 | 平时保持静态，不播放打瞌睡动画 | Work 会话运行时播放工作动画 | 根据拖动方向播放对应动画 |
 
 ## 创作初衷与参考来源

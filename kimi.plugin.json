@@ -1,0 +1,41 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "kimi-musume-pet",
+  "version": "0.1.1+local.20261130-091250",
+  "description": "Kimi 娘桌面宠物：提供静态待机样式；Kimi Work 任务结束或需要权限确认时播放提示音，并提醒订阅额度与加油包余额变化。支持拖动、边界检测和自动翻转吸附。",
+  "keywords": [
+    "桌宠",
+    "Kimi 娘",
+    "额度提醒",
+    "提示音"
+  ],
+  "author": "Local developer",
+  "license": "MIT",
+  "skillInstructions": "",
+  "interface": {
+    "displayName": "kimi-work-musumePet",
+    "shortDescription": "在 Kimi 里使用 Kimi 娘桌宠",
+    "longDescription": "Kimi 娘桌面宠物：提供静态待机样式；Kimi Work 任务结束或需要权限确认时播放提示音，并提醒订阅额度与加油包余额变化。支持拖动、边界检测和自动翻转吸附。",
+    "developerName": "Local developer",
+    "websiteURL": "",
+    "iconUrl": "",
+    "category": "PRODUCTIVITY",
+    "defaultLocale": "zh-CN",
+    "locales": "./locales/",
+    "tryPrompts": [
+      "安装并固定 Kimi 娘桌宠",
+      "启用 Kimi 娘静态待机",
+      "调整桌宠的气泡提醒和提示音"
+    ],
+    "skillOverrides": {
+      "kimi-musume-pet": {
+        "displayName": "kimi-work-musumePet",
+        "description": "在 Kimi 里使用 Kimi 娘桌宠"
+      }
+    }
+  },
+  "skills": "./skills/",
+  "sessionStart": {
+    "skill": "kimi-musume-pet"
+  }
+}

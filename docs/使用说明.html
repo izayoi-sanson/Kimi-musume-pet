@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kimi-work-musumePet 使用说明</title>
+  <style>
+    :root { color-scheme: light; font-family: "Microsoft YaHei", system-ui, sans-serif; color: #2d2735; background: #f6f3fa; }
+    body { margin: 0; line-height: 1.75; }
+    main { max-width: 860px; margin: 32px auto; padding: 32px; background: #fff; border: 1px solid #e4dcec; border-radius: 18px; box-shadow: 0 12px 36px #4b385b12; }
+    h1 { margin-top: 0; color: #5e5072; } h2 { margin-top: 30px; padding-bottom: 6px; border-bottom: 1px solid #eee8f3; color: #5e5072; font-size: 20px; }
+    li { margin: 7px 0; } code, .request { background: #f2edf7; border-radius: 6px; padding: 2px 7px; }
+    .request { display: block; padding: 12px 16px; font-weight: 600; color: #4e3d66; }
+    .note { padding: 14px 18px; border-left: 4px solid #8c78a6; background: #f8f5fb; border-radius: 8px; }
+    .warning { border-left-color: #c67c32; background: #fff8ef; }
+    footer { margin-top: 32px; color: #746b7d; font-size: 13px; }
+  </style>
+</head>
+<body><main>
+  <h1>kimi-work-musumePet 使用说明</h1>
+  <p>适用于 Windows 版 Kimi Work。安装包内含静态待机样式，以及任务提示音和额度变化提醒。</p>
+
+  <h2>一、安装</h2>
+  <ol>
+    <li>完整解压 ZIP；不要直接在压缩包预览窗口中运行。</li>
+    <li>安装并启动兼容的 Kimi Work 客户端，登录你的 Kimi 账号。</li>
+    <li>双击 <code>安装 kimi-work-musumePet.cmd</code>。脚本仅调用 Kimi 官方本地命令，将插件注册到“个人”页，不需要管理员权限。</li>
+    <li>在打开的插件详情页，或“插件 → 个人”中点击“＋”安装。</li>
+    <li>回到 Kimi Work，发送下面这句话：</li>
+  </ol>
+  <span class="request">安装并启用 Kimi 娘桌宠</span>
+  <p>桌宠安装完成后，在“设置 → 桌宠配置／桌面宠物”中启用“Kimi 娘（静态待机）”。</p>
+  <div class="note">安装脚本只注册插件；发送上面的自然语言请求后，Kimi 才会安装静态桌宠、定制页面和额度同步任务。“安装并启用”同时授权启用额度同步。</div>
+
+  <h2>二、日常使用</h2>
+  <ul>
+    <li><strong>静态待机：</strong>待机画面完全静止，工作、等待和拖动动画仍保留。</li>
+    <li><strong>任务提醒：</strong>Work 任务完成、失败或等待权限确认时播放提示音。</li>
+    <li><strong>额度提醒：</strong>普通 Work 任务结束后查询额度；结果显示订阅已用比例、加油包余额及相对上次成功采样的变化。</li>
+    <li><strong>气泡：</strong>额度或失败提示停留 30 秒，可点击“×”立即关闭。平时不显示气泡。</li>
+    <li><strong>移动与吸附：</strong>拖动角色后，在靠近工作区左右边缘时自动吸附并调整朝向；右边缘朝左、左边缘朝右，拖到中间保持当前朝向。可拖动范围由客户端宿主决定。</li>
+  </ul>
+  <p>第一次额度查询只建立基准，不代表此前消耗的总量。订阅项目前显示“已用比例”，不是绝对点数或金额。</p>
+
+  <h2>三、停用与卸载</h2>
+  <ul>
+    <li><strong>只关闭额度同步：</strong>在任务卡片或任务中心停用“Kimi 娘额度同步”。任务提示音仍可保留。</li>
+    <li><strong>只隐藏角色：</strong>在“设置 → 桌宠配置／桌面宠物”中关闭“Kimi 娘（静态待机）”。</li>
+    <li><strong>完整卸载：</strong>先停用或删除额度同步任务，再关闭静态桌宠，最后在插件页卸载插件。如桌宠条目仍保留，可让 Kimi 删除静态版桌宠及其绑定。</li>
+  </ul>
+
+  <h2>四、数据安全</h2>
+  <ul>
+    <li>分享包不包含你的账号、访问令牌、刷新令牌、历史额度、会话内容或 <code>.env</code>。</li>
+    <li>额度脚本仅在本机读取当前 Windows 用户的 Kimi 桌面端登录存储；令牌临近过期时才刷新并原子回写，不创建额外凭据备份。</li>
+    <li>网络请求只发往两个固定的 Kimi 官方 HTTPS 接口，禁止携带令牌跟随重定向；没有第三方遥测、广告或统计。</li>
+    <li>本地只保存订阅已用比例和加油包余额作为比较基准，不保存令牌。</li>
+    <li>桌宠 iframe 不读取令牌；动态文本采用安全文本渲染；宿主消息校验来源窗口；登录链接只允许 Kimi 官方域名。</li>
+  </ul>
+
+  <h2>五、故障与限制</h2>
+  <div class="note warning">额度查询依赖 Kimi 内部接口和桌面端登录态，客户端或接口升级后可能需要更新插件。未登录、断网或接口异常时不会编造数值。</div>
+  <ul>
+    <li>出现“额度同步失败”时，点击气泡里的“打开 Kimi 网页登录”，确认登录后再执行一次任务或手动运行额度同步。</li>
+    <li>没有提示音时，请先点击一次桌宠或客户端页面以允许音频播放，并检查系统音量。</li>
+    <li>当前完成事件来自 <strong>Work 会话状态</strong>，不保证覆盖 kimi.com Chat 页面任务。</li>
+    <li>额度脚本仅支持 Windows；不要在 macOS 上直接运行。</li>
+  </ul>
+
+  <footer>安装包版本：2026.11.27　｜　详细安全评估见同目录《安全与隐私.txt》。</footer>
+</main></body></html>
